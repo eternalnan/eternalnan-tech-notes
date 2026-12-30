@@ -1,0 +1,15 @@
+- class_name: 友情链接
+  class_desc: 一些常用的技术站点
+  link_list:
+    - name: Hexo
+      link: https://hexo.io/zh-cn/
+      avatar: /img/flinks/hexo.png
+      descr: 快速、简洁且高效的博客框架
+    - name: Butterfly
+      link: https://butterfly.js.org/
+      avatar: /img/flinks/butterfly.png
+      descr: 美观、强大的 Hexo 主题
+    - name: Cloudflare Pages
+      link: https://pages.cloudflare.com/
+      avatar: /img/flinks/cloudflare.png
+      descr: 免费的静态站点托管平台

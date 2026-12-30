@@ -13,7 +13,8 @@
 - 本地搜索：基于 `hexo-generator-searchdb`，构建时生成 `search.xml`，无需任何搜索服务
 - 文章目录（TOC）、代码块高亮与一键复制、阅读模式、相关文章、评论区（默认关闭）
 - 所有主题与第三方静态资源均已本地化（`hexo-butterfly-extjs`），页面运行时不再请求 jsDelivr / busuanzi 等外部服务
-- 自定义渐变页头、深色页脚与 N 字母头像 / favicon（SVG，位于 `source/img/`）
+- 自定义渐变页头、深色页脚，以及 GitHub 头像与 N 字母 favicon（位于 `source/img/`）
+- 友链页：`/flink/` 原生卡片样式，数据在 `source/_data/link.yml` 中维护（当前为 3 个示例站点）
 
 ## 目录结构
 
@@ -24,8 +25,10 @@ tech-blog/
 │  ├─ categories/index.md  # 分类页（type: categories）
 │  ├─ tags/index.md        # 标签页（type: tags）
 │  ├─ about/index.md       # 关于页
+│  ├─ flink/index.md       # 友链页（type: link）
+│  ├─ _data/link.yml       # 友链数据（分组 + 站点列表）
 │  ├─ css/custom.css       # 站点自定义样式
-│  └─ img/                 # avatar.jpg / favicon.svg
+│  └─ img/                 # avatar.jpg / favicon.svg / flinks/ 友链头像
 ├─ scaffolds/              # 新建文章/页面的模板
 ├─ scripts/                # 本地 Hexo 插件：Cloudflare Pages deployer
 ├─ tools/                  # 辅助脚本（主题配置生成、无头浏览器自检）
@@ -102,6 +105,24 @@ description: 显示在首页列表里的摘要
 - 同一篇文章可以属于多个分类；分类与标签会自动出现在列表中，并生成 `/categories/xxx/`、`/tags/xxx/` 页面。
 - 写完执行 `npm run deploy` 即可更新线上站点。
 
+### 修改友链
+
+编辑 `source/_data/link.yml`：
+
+```yaml
+- class_name: 友情链接
+  class_desc: 一些常用的技术站点
+  link_list:
+    - name: 站点名称
+      link: https://example.com/
+      avatar: /img/flinks/example.png   # 也可以直接写完整的 https:// 头像地址
+      descr: 一句话简介
+```
+
+- 可以有多组 → 多段 `- class_name` 分组
+- 头像建议使用正方形图片；本地头像放在 `source/img/flinks/`，也可以直接填写外链 URL
+- 菜单入口在 `_config.butterfly.yml` 的 `menu` 中（`友链: /flink/ || fas fa-link`）
+- 修改后执行 `npm run deploy`（或在后台重新构建并发布）上线
 ## 发布部署
 
 本项目当前通过 **Wrangler Direct Upload** 部署（本机已登录 Cloudflare，可直接发布）：

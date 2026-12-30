@@ -15,6 +15,7 @@ config.menu = {
   '归档': '/archives/ || fas fa-archive',
   '分类': '/categories/ || fas fa-folder-open',
   '标签': '/tags/ || fas fa-tags',
+  '友链': '/flink/ || fas fa-link',
   '关于': '/about/ || fas fa-heart'
 };
 
