@@ -22,7 +22,7 @@ code_blocks:
 social: null
 favicon: /img/favicon.svg
 avatar:
-  img: /img/avatar.svg
+  img: /img/avatar.jpg
   effect: false
 disable_top_img: false
 default_top_img: null

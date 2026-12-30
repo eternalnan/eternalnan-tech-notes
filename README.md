@@ -25,7 +25,7 @@ tech-blog/
 │  ├─ tags/index.md        # 标签页（type: tags）
 │  ├─ about/index.md       # 关于页
 │  ├─ css/custom.css       # 站点自定义样式
-│  └─ img/                 # avatar.svg / favicon.svg
+│  └─ img/                 # avatar.jpg / favicon.svg
 ├─ scaffolds/              # 新建文章/页面的模板
 ├─ tools/                  # 辅助脚本（主题配置生成、无头浏览器自检）
 ├─ _config.yml             # Hexo 站点配置

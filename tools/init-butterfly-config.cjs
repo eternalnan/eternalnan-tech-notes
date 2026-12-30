@@ -19,7 +19,7 @@ config.menu = {
 };
 
 config.favicon = '/img/favicon.svg';
-config.avatar.img = '/img/avatar.svg';
+config.avatar.img = '/img/avatar.jpg';
 config.avatar.effect = false;
 
 config.post_meta.page.categories = true;
