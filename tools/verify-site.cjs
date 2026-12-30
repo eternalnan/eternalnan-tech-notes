@@ -8,7 +8,7 @@ const OUT = path.join(__dirname, '..', 'preview');
 fs.mkdirSync(OUT, { recursive: true });
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'edge-preview-'));
 const port = 9333;
-const SITE = 'http://127.0.0.1:4000';
+const SITE = process.env.SITE || 'http://127.0.0.1:4000';
 const proc = spawn(EDGE, ['--headless=new', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-background-networking', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 

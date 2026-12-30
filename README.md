@@ -1,9 +1,10 @@
 # 技术笔记（eternalan-tech-notes）
 
-个人技术笔记博客，基于 **Hexo 8 + Butterfly 5.7**，托管在 **Cloudflare Pages**。
+个人技术笔记博客，基于 **Hexo 8 + Butterfly 5.7**，已部署在 **Cloudflare Pages**。
 
-- 线上地址（部署后）：<https://eternalan-tech-notes.pages.dev>（项目名以 Cloudflare Pages 实际创建为准）
+- 线上地址：<https://eternalan-tech-notes.pages.dev>
 - 源码仓库：<https://github.com/eternalan/eternalan-tech-notes>
+- 托管项目：Cloudflare Pages 项目 `eternalan-tech-notes`（Wrangler Direct Upload）
 
 ## 已启用的功能
 
@@ -68,7 +69,38 @@ description: 显示在首页列表里的摘要
 ```
 
 - 同一篇文章可以属于多个分类；分类与标签会自动出现在列表中，并生成 `/categories/xxx/`、`/tags/xxx/` 页面。
-- 写完执行 `git add . && git commit -m "post: 新文章" && git push`，Cloudflare Pages 会自动重新构建发布。
+- 写完执行 `npm run deploy` 即可更新线上站点。
+
+## 发布部署
+
+本项目当前通过 **Wrangler Direct Upload** 部署（本机已登录 Cloudflare，可直接发布）：
+
+```bash
+npm run deploy
+# 等价于：hexo generate && npx --yes wrangler@latest pages deploy public --project-name eternalan-tech-notes --branch main
+```
+
+在另一台机器首次发布前，先登录 Cloudflare（推荐设备码流程，不依赖 localhost 回调端口）：
+
+```bash
+npx wrangler login --device
+```
+
+### 想要 git push 自动部署？
+
+当前 Pages 项目是 Direct Upload 类型，Cloudflare 不支持把已有的 Direct Upload 项目改为 Git 集成。如需推送即自动发布，可以在 Cloudflare Dashboard 新建一个 Pages 项目并通过 Git 连接仓库：
+
+- 仓库：`eternalan/eternalan-tech-notes`，分支 `main`
+- Build command：`npm run build`
+- Build output directory：`public`
+- Root directory：留空
+- 环境变量（可选但推荐）：`NODE_VERSION` = `22`
+
+之后把 `_config.yml` 里的 `url` 换成新项目的 `*.pages.dev` 地址即可；或者继续使用当前的 `npm run deploy` 手动发布。
+
+### 以后绑定自己的域名
+
+在 Pages 项目的 **Custom domains** 添加域名，按提示在域名托管商处添加 CNAME，等待 HTTPS 证书签发即可。
 
 ## 主题与站点配置速查
 
@@ -83,33 +115,6 @@ description: 显示在首页列表里的摘要
 
 > `_config.butterfly.yml` 基于主题默认配置精简修改；`tools/init-butterfly-config.cjs` 是生成它的脚本（升级主题后可重新生成后手工比对）。
 
-## 部署到 Cloudflare Pages
-
-推荐使用 **Git 集成**（推送即自动发布）。
-
-1. 登录 <https://dash.cloudflare.com>，进入 **Workers & Pages → Create application → Pages → Connect to Git**。
-2. 授权 Cloudflare 访问 GitHub，选择仓库 `eternalan/eternalan-tech-notes`。
-3. 构建设置：
-   - Framework preset：`None`（或 `Hexo`）
-   - Build command：`npm run build`
-   - Build output directory：`public`
-   - Root directory：留空（仓库根目录）
-4. 环境变量（可选但推荐）：`NODE_VERSION` = `22`
-5. 点击 **Save and Deploy**，等待构建完成，得到 `https://eternalan-tech-notes.pages.dev`。
-6. 部署成功后，把 `_config.yml` 里的 `url` 改成实际地址并 `git push`。
-
-### 直接上传版本（不接 Git）的备选方式
-
-```bash
-npx wrangler login
-npm run build
-npx wrangler pages deploy public --project-name=eternalan-tech-notes
-```
-
-### 以后绑定自己的域名
-
-在 Pages 项目的 **Custom domains** 添加域名，按提示在域名托管商处添加 CNAME，等待 HTTPS 证书签发即可。
-
 ## 自检
 
-`node tools/verify-site.cjs` 会在本地预览服务器运行时（`http://127.0.0.1:4000`）用无头 Edge 检查首页、深色模式切换、文章页、分类/标签页、搜索与移动端，并把截图和报告输出到 `preview/`。仅用于本地开发验证，`preview/` 已被 git 忽略。
+`node tools/verify-site.cjs` 会在本地预览服务器运行时（`http://127.0.0.1:4000`）用无头 Edge 检查首页、深色模式切换、文章页、分类/标签页、搜索与移动端，并把截图和报告输出到 `preview/`。设置环境变量 `SITE=https://eternalan-tech-notes.pages.dev` 可对线上站点运行同一套检查。仅用于开发验证，`preview/` 已被 git 忽略。
