@@ -1,0 +1,33 @@
+/* 站点自定义样式：渐变页头与页脚 */
+#page-header {
+  background-color: #0e7490;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(125, 211, 252, 0.35), transparent 42%),
+    radial-gradient(circle at 82% 18%, rgba(45, 212, 191, 0.28), transparent 46%),
+    linear-gradient(135deg, #0f172a 0%, #0b3b5e 50%, #0e7490 100%);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
+
+[data-theme="dark"] #page-header {
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.18), transparent 44%),
+    radial-gradient(circle at 82% 18%, rgba(20, 184, 166, 0.14), transparent 48%),
+    linear-gradient(135deg, #050b16 0%, #0a2236 52%, #0a3b4d 100%);
+}
+
+#page-header #site-title {
+  letter-spacing: 0.06em;
+}
+
+#footer {
+  background-color: #0b1220;
+  background-image: linear-gradient(135deg, #0b1220 0%, #0d2536 60%, #0a3340 100%);
+  background-attachment: scroll;
+}
+
+[data-theme="dark"] #footer {
+  background-image: linear-gradient(135deg, #05080f 0%, #081824 60%, #072028 100%);
+}

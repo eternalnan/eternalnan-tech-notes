@@ -1,0 +1,39 @@
+{
+  "name": "eternalan-tech-notes",
+  "version": "1.0.0",
+  "description": "个人技术笔记博客（Hexo + Butterfly + Cloudflare Pages）",
+  "main": "index.js",
+  "scripts": {
+    "build": "hexo generate",
+    "clean": "hexo clean",
+    "server": "hexo server",
+    "new": "hexo new post",
+    "deploy": "hexo generate"
+  },
+  "keywords": [],
+  "author": "eternalan",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "hexo": "^8.1.2",
+    "hexo-butterfly-extjs": "^1.5.9",
+    "hexo-cli": "^4.3.2",
+    "hexo-generator-archive": "^2.0.0",
+    "hexo-generator-category": "^2.0.0",
+    "hexo-generator-index": "^4.0.0",
+    "hexo-generator-searchdb": "^1.5.0",
+    "hexo-generator-tag": "^2.0.0",
+    "hexo-renderer-marked": "^7.0.1",
+    "hexo-renderer-pug": "^3.0.0",
+    "hexo-renderer-stylus": "^3.0.1",
+    "hexo-server": "^3.0.0",
+    "hexo-theme-butterfly": "^5.7.3"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "hexo": {
+    "version": "8.1.2"
+  }
+}
