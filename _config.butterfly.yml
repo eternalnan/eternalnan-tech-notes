@@ -130,7 +130,7 @@ aside:
       enable: true
       icon: fab fa-github
       text: GitHub
-      link: https://github.com/eternalan
+      link: https://github.com/eternalnan
   card_announcement:
     enable: true
     content: 欢迎来到我的技术笔记，这里记录开发中的学习与实践。

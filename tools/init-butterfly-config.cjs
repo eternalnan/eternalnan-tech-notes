@@ -38,7 +38,7 @@ config.toc.number = true;
 config.toc.expand = false;
 
 config.aside.card_author.description = '记录技术学习、实践与思考';
-config.aside.card_author.button.link = 'https://github.com/eternalan';
+config.aside.card_author.button.link = 'https://github.com/eternalnan';
 config.aside.card_author.button.text = 'GitHub';
 config.aside.card_announcement.content = '欢迎来到我的技术笔记，这里记录开发中的学习与实践。';
 

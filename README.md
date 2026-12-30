@@ -1,10 +1,10 @@
-# 技术笔记（eternalan-tech-notes）
+# 技术笔记（eternalnan-tech-notes）
 
 个人技术笔记博客，基于 **Hexo 8 + Butterfly 5.7**，已部署在 **Cloudflare Pages**。
 
-- 线上地址：<https://eternalan-tech-notes.pages.dev>
-- 源码仓库：<https://github.com/eternalan/eternalan-tech-notes>
-- 托管项目：Cloudflare Pages 项目 `eternalan-tech-notes`（Wrangler Direct Upload）
+- 线上地址：<https://eternalnan-tech-notes.pages.dev>
+- 源码仓库：<https://github.com/eternalnan/eternalnan-tech-notes>
+- 托管项目：Cloudflare Pages 项目 `eternalnan-tech-notes`（Wrangler Direct Upload）
 
 ## 已启用的功能
 
@@ -77,7 +77,7 @@ description: 显示在首页列表里的摘要
 
 ```bash
 npm run deploy
-# 等价于：hexo generate && npx --yes wrangler@latest pages deploy public --project-name eternalan-tech-notes --branch main
+# 等价于：hexo generate && npx --yes wrangler@latest pages deploy public --project-name eternalnan-tech-notes --branch main
 ```
 
 在另一台机器首次发布前，先登录 Cloudflare（推荐设备码流程，不依赖 localhost 回调端口）：
@@ -90,7 +90,7 @@ npx wrangler login --device
 
 当前 Pages 项目是 Direct Upload 类型，Cloudflare 不支持把已有的 Direct Upload 项目改为 Git 集成。如需推送即自动发布，可以在 Cloudflare Dashboard 新建一个 Pages 项目并通过 Git 连接仓库：
 
-- 仓库：`eternalan/eternalan-tech-notes`，分支 `main`
+- 仓库：`eternalnan/eternalnan-tech-notes`，分支 `main`
 - Build command：`npm run build`
 - Build output directory：`public`
 - Root directory：留空
@@ -117,4 +117,4 @@ npx wrangler login --device
 
 ## 自检
 
-`node tools/verify-site.cjs` 会在本地预览服务器运行时（`http://127.0.0.1:4000`）用无头 Edge 检查首页、深色模式切换、文章页、分类/标签页、搜索与移动端，并把截图和报告输出到 `preview/`。设置环境变量 `SITE=https://eternalan-tech-notes.pages.dev` 可对线上站点运行同一套检查。仅用于开发验证，`preview/` 已被 git 忽略。
+`node tools/verify-site.cjs` 会在本地预览服务器运行时（`http://127.0.0.1:4000`）用无头 Edge 检查首页、深色模式切换、文章页、分类/标签页、搜索与移动端，并把截图和报告输出到 `preview/`。设置环境变量 `SITE=https://eternalnan-tech-notes.pages.dev` 可对线上站点运行同一套检查。仅用于开发验证，`preview/` 已被 git 忽略。

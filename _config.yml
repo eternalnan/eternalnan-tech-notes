@@ -8,7 +8,7 @@ language: zh-CN
 timezone: Asia/Shanghai
 
 # URL（部署到 Cloudflare Pages 后改成实际地址）
-url: https://eternalan-tech-notes.pages.dev
+url: https://eternalnan-tech-notes.pages.dev
 root: /
 permalink: :year/:month/:day/:title/
 permalink_defaults:

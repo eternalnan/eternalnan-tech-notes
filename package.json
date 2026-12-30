@@ -1,5 +1,5 @@
 {
-  "name": "eternalan-tech-notes",
+  "name": "eternalnan-tech-notes",
   "version": "1.0.0",
   "description": "个人技术笔记博客（Hexo + Butterfly + Cloudflare Pages）",
   "main": "index.js",
@@ -8,10 +8,10 @@
     "clean": "hexo clean",
     "server": "hexo server",
     "new": "hexo new post",
-    "deploy": "hexo generate && npx --yes wrangler@latest pages deploy public --project-name eternalan-tech-notes --branch main"
+    "deploy": "hexo generate && npx --yes wrangler@latest pages deploy public --project-name eternalnan-tech-notes --branch main"
   },
   "keywords": [],
-  "author": "eternalan",
+  "author": "eternalnan",
   "license": "MIT",
   "type": "commonjs",
   "dependencies": {
