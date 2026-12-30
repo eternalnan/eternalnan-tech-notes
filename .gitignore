@@ -7,3 +7,6 @@ db.json
 Thumbs.db
 .wrangler/
 preview/
+.hexo-admin/
+_admin-config.yml
+.hexo-admin-initial-password.txt

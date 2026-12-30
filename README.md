@@ -27,6 +27,7 @@ tech-blog/
 │  ├─ css/custom.css       # 站点自定义样式
 │  └─ img/                 # avatar.jpg / favicon.svg
 ├─ scaffolds/              # 新建文章/页面的模板
+├─ scripts/                # 本地 Hexo 插件：Cloudflare Pages deployer
 ├─ tools/                  # 辅助脚本（主题配置生成、无头浏览器自检）
 ├─ _config.yml             # Hexo 站点配置
 ├─ _config.butterfly.yml   # Butterfly 主题配置
@@ -35,7 +36,7 @@ tech-blog/
 
 ## 本地开发
 
-需要 Node.js 18+（推荐 20 或 22）以及 npm。
+需要 Node.js 20+（推荐 22）以及 npm。
 
 ```bash
 npm install          # 首次使用安装依赖
@@ -44,7 +45,37 @@ npm run build        # 构建静态文件到 public/
 npm run clean        # 清理缓存与 public/
 ```
 
-### 写一篇新文章
+## 可视化后台（Hexo Admin Panel）
+
+已安装并启用 [hexo-admin-panel](https://github.com/Skylarrkuo/hexo-admin-panel) v3.5.2：它直接运行在本地 Hexo 服务进程里，读写 Markdown / YAML，不需要数据库，也不需要额外后端。
+
+### 启动与登录
+
+```bash
+npm run server
+```
+
+浏览器打开 <http://localhost:4000/admin>：
+
+- 用户名：`admin`
+- 初始密码：保存在本地 `.hexo-admin/initial-password.txt`（`.hexo-admin/` 已被 git 忽略，请勿提交）
+- 首次登录后请到后台「账户与安全 → 修改密码」设置一个不少于 12 位的新密码，之后可以删除该初始密码文件
+
+> 后台只在你本机的 `hexo server` 运行时存在，停止服务后 `/admin` 即不可访问；线上静态站点不会公开后台。请不要把 `/admin` 直接暴露到公网，远程使用请置于 HTTPS、可信反向代理或私有网络之后。
+
+### 后台能做什么
+
+- **文章管理**：新建（可选 `scaffolds/` 模板）、Markdown 分栏编辑与预览、Front Matter 表单、草稿/待审核/定时/已发布工作流、搜索与批量操作
+- **分类与标签**：可搜索、可创建的选择器，以及分类标签中心
+- **页面与菜单**：管理 `source/**/index.md` 等独立页面
+- **媒体资源**：图片上传与压缩等（默认管理 `source/images/`）
+- **真实主题预览**：用当前 Butterfly 主题临时构建并展示最终页面
+- **发布中心**：内容检查 → 构建 → 部署 → 线上验证；部署通过本地 `scripts/deploy-cloudflare-pages.js`（`cfpages` deployer）上传到 Cloudflare Pages
+- **恢复中心**：历史版本、差异比较与回收站（保存在 `.hexo-admin/`）
+
+修改站点/主题配置后需要重启 Hexo 服务才能生效。`_admin-config.yml` 仅用于首次初始化，密码迁移到 `.hexo-admin/state.yml` 后会被自动移除明文；两者都已加入 `.gitignore`。
+
+### 用命令行写一篇新文章（可选）
 
 ```bash
 npx hexo new post "文章标题"
@@ -77,7 +108,8 @@ description: 显示在首页列表里的摘要
 
 ```bash
 npm run deploy
-# 等价于：hexo generate && npx --yes wrangler@latest pages deploy public --project-name eternalnan-tech-notes --branch main
+# 等价于：hexo generate && hexo deploy
+# 最终通过本地 scripts/deploy-cloudflare-pages.js 调用 wrangler pages deploy public --project-name eternalnan-tech-notes --branch main
 ```
 
 在另一台机器首次发布前，先登录 Cloudflare（推荐设备码流程，不依赖 localhost 回调端口）：

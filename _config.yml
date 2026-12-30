@@ -94,6 +94,8 @@ server:
   compress: true
   header: true
 
-# Deployment is handled by Cloudflare Pages from Git; no deployer needed.
+# Cloudflare Pages 部署（由本地 scripts/deploy-cloudflare-pages.js 提供 cfpages deployer）
 deploy:
-  type: ''
+  type: cfpages
+  projectName: eternalnan-tech-notes
+  branch: main
