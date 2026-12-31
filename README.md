@@ -19,7 +19,7 @@
 ## 目录结构
 
 ```text
-tech-blog/
+blog/
 ├─ source/
 │  ├─ _posts/              # 文章（Markdown）
 │  ├─ categories/index.md  # 分类页（type: categories）
